@@ -230,6 +230,19 @@ function checkDocsNav() {
 }
 
 /**
+ * 文档站标题与索引：全局 toolkit 可用时执行 docs titles check，未安装时打印跳过（远程 CI 不依赖该工具）。
+ * @return {number} 退出码
+ */
+function checkDocsTitles() {
+  const probe = spawnCli("toolkit", ["docs", "titles", "--help"], { encoding: "utf8" })
+  if (probe.status !== 0) {
+    console.log("跳过文档站标题检查（未检测到 toolkit docs titles）")
+    return 0
+  }
+  return spawnCli("toolkit", ["docs", "titles", "check"], { stdio: "inherit" }).status ?? 1
+}
+
+/**
  * 文档站产物：全局 toolkit 可用时执行 docs dist check，未安装时打印跳过（远程 CI 不依赖该工具）。
  * @return {number} 退出码
  */
@@ -2754,6 +2767,7 @@ const steps = [
   { label: "更新日志同步核验", run: checkChangelogSync, skip: runtimeOnly ? "运行时回归模式" : "" },
   { label: "文档站主题一致性", run: checkDocsTheme, skip: runtimeOnly ? "运行时回归模式" : "" },
   { label: "文档站导航规范（分类 / 命名 / 顶栏）", run: checkDocsNav, skip: runtimeOnly ? "运行时回归模式" : "" },
+  { label: "文档站标题与索引一致", run: checkDocsTitles, skip: runtimeOnly ? "运行时回归模式" : "" },
   { label: "文档链接可达性", run: checkDocLinks, skip: runtimeOnly ? "运行时回归模式" : "" },
   { label: "变更集一致性", run: checkChangeset, skip: runtimeOnly ? "运行时回归模式" : "" },
 ]
