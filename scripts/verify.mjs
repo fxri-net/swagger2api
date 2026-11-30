@@ -243,16 +243,16 @@ function checkDocsTitles() {
 }
 
 /**
- * 文档站产物：全局 toolkit 可用时执行 docs dist check，未安装时打印跳过（远程 CI 不依赖该工具）。
+ * 文档站全量校验：全局 toolkit 可用时执行 docs check（主题 / 导航 / 产物 / 标题），未安装时打印跳过（远程 CI 不依赖该工具）。
  * @return {number} 退出码
  */
 function checkDocsDist() {
-  const probe = spawnCli("toolkit", ["docs", "dist", "--help"], { encoding: "utf8" })
+  const probe = spawnCli("toolkit", ["docs", "check", "--help"], { encoding: "utf8" })
   if (probe.status !== 0) {
-    console.log("跳过文档站产物检查（未检测到 toolkit docs dist）")
+    console.log("跳过文档站产物检查（未检测到 toolkit docs check）")
     return 0
   }
-  return spawnCli("toolkit", ["docs", "dist", "check"], { stdio: "inherit" }).status ?? 1
+  return spawnCli("toolkit", ["docs", "check"], { stdio: "inherit" }).status ?? 1
 }
 
 /**

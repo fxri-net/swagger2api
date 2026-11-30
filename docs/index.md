@@ -22,21 +22,33 @@ features:
   - icon: 🚀
     title: 快速生成
     details: 从 Swagger JSON 快速生成 TS/JS 接口代码，一行命令跑通「配置 → 生成 → 调用」。
+    link: ./getting-started
+    linkText: 查看快速开始
   - icon: 📁
     title: 多文档配置
     details: 一份 swagger2api.json 用 base + docs 管理多个接口文档，交互勾选或 --target / --all 精确更新。
+    link: ./config
+    linkText: 查看配置说明
   - icon: ⚡
     title: 一键迁移
     details: upgrade 把旧配置归一为 base + docs，直连脚本的个性化参数收敛进配置且脚本本身保留，备份、差异预览与回退齐全。
+    link: ./upgrade
+    linkText: 查看升级迁移
   - icon: 🎯
     title: 唯一 operationId
     details: 接口地址与请求方法拼接生成唯一 ID，可选把无路径参数的 get 转为 query 作区分，告别 _n 后缀。
+    link: ./capabilities
+    linkText: 查看能力说明
   - icon: 🧹
     title: 灵活裁剪
     details: 支持移除路径参数、移除地址前缀索引、替换标签、移除空组件定义，生成代码更干净。
+    link: ./capabilities
+    linkText: 查看裁剪选项
   - icon: 📦
     title: 响应提取
     details: AxiosResponse 返回值可转移到 raw 字段，根部字段自行声明，配合响应拦截器灵活定制。
+    link: ./cli
+    linkText: 查看命令参考
 ---
 
 ## 30 秒上手
