@@ -25,6 +25,7 @@ swagger2api.local.json
 # 不想改团队 .gitignore 者，可把这些忽略行写进 .git/info/exclude（本地排除、不进版本控制）
 .toolkit/trash/
 .toolkit/backup/
+.toolkit/cache/
 .toolkit/skills.lock
 .toolkit/*.bak
 .toolkitrc.local.json

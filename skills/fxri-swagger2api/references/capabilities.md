@@ -5,8 +5,8 @@
 | 能力 ID | 命令 | 模式 | 关键参数 | 输出形态 |
 | --- | --- | --- | --- | --- |
 | `generate` | `swagger2api` | 写入 | `--config` `--target` `--all` `--profile` `--timeout` `--no-interactive` | 接口文件、聚合入口、`client`、`types/`；分组模式默认按横幅清理 |
-| `preview` | `swagger2api --dry-run` | 只读 | `--json` `--target` `--all` | 命名映射、桶 / 分片规划、预计新增文件 |
-| `check` | `swagger2api --check` | 只读 | `--json` `--config` `--target` `--all` | `missing` / `mismatched` / `extra`，`ok` 与 `errorCode` |
+| `preview` | `swagger2api --dry-run` | 只读 | `--json` `--target` `--all` | 命名映射、桶（归入同一个模块文件的组集合）与分片规划、预计新增文件 |
+| `check` | `swagger2api --check` | 只读 | `--json` `--config` `--target` `--all` | `missing`、`mismatched` 与 `extra`，`ok` 与 `errorCode` |
 | `init` | `swagger2api init` | 写入 | `--from-script` `--config` | `swagger2api.json`；`--from-script` 为 upgrade 别名 |
 | `upgrade` | `swagger2api upgrade` | 写入 | `--dry-run` `--diff` `--check` `--yes` `--only` `--skip` `--cwd` `--json` `--keep-legacy` `--restore` | 计划 / 差异；备份后改写配置与 `package.json` |
 | `grouping` | `swagger2api grouping --target <id>` | 写入（需终端） | `--target` `--config` | 指定文档的 `grouping` 配置段；非终端退出码 2 |
@@ -22,14 +22,14 @@
 
 ### generate
 
-- 单文档直接生成；多文档 TTY 勾选（默认全不选），非交互必须 `--target` / `--all`，否则退出 2 并返回 `E_DOC_SELECTION_REQUIRED`。
+- 单文档直接生成；多文档 TTY 勾选（默认全不选），非交互必须传 `--target` 或 `--all`，否则以退出码 2 结束并返回 `E_DOC_SELECTION_REQUIRED`。
 - `--target` 支持逗号多选与重复去重；`--timeout` 覆盖 `input.timeout`（默认 0 表示不超时）。
 - 分组模式（`base.output.mode: "grouped"`）默认开启清理：按文件头横幅清理本轮不再生成的产物。
 - 手写文件（不含横幅）不清理；同名冲突会终止生成并保持原文件。
 
 ### preview
 
-- 只读：`--dry-run --json` 输出命名、桶、分片与预计新增文件，不落盘。
+- 只读：`--dry-run --json` 输出命名映射、桶与分片规划、预计新增文件，不落盘。
 - 多文档按文档汇总为 `{ docs: [...] }`。
 
 ### check
@@ -40,9 +40,9 @@
 
 ### init / upgrade / grouping
 
-- `init`、`grouping` 需要交互式终端；非终端（AI / CI）以退出码 2 结束并给出等价非交互命令。
-- `upgrade` 默认也需要确认；非 TTY 加 `--yes`。`--dry-run` / `--diff` / `--check` 可先只读确认。
-- `upgrade` 写入前备份到 `.swagger2api/backup/`，`--restore latest` 回退；未知脚本参数退出 1 且不写入。
+- `init`、`grouping` 需要交互式终端；非终端（AI 与 CI 环境）以退出码 2 结束并给出等价非交互命令。
+- `upgrade` 默认也需要确认；非 TTY 环境加 `--yes`。`--dry-run`、`--diff` 或 `--check` 可选先做只读确认。
+- `upgrade` 写入前备份到 `.swagger2api/backup/`，`--restore latest` 回退；未知脚本参数以退出码 1 结束且不写入。
 - `init --from-script package.json` 等价于以该目录为范围的 `upgrade --yes`。
 
 ### config-status
@@ -51,13 +51,13 @@
 
 ### surface
 
-- `--out` 写基线（建议放 `.swagger2api/surface.json`，默认不提交）；`--compare` 比对增删。
+- `--out` 写基线（默认放 `.swagger2api/surface.json`，不提交）；`--compare` 比对增删。
 - `--requests-only` 只锁接口集合，适合跨工具版本迁移。
 
 ### inspect
 
 - 只读审计，不联网、不依赖配置状态；判据取 `grouping.split`。
-- `--strict` 下布局异常退出 1；目录不存在退出 2（`E_DIR_NOT_FOUND`）。
+- `--strict` 下布局异常以退出码 1 结束；目录不存在以退出码 2 结束（`E_DIR_NOT_FOUND`）。
 
 ### prune
 

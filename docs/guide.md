@@ -130,9 +130,9 @@ client.instance.interceptors.response.use(
 
 ## AI 技能：什么时候需要
 
-- **只在三种场景读取**：首次接入、迁移旧配置、调整产物结构。日常生成、`--check` 与验收不加载，避免把低频能力写成常驻流程。
+- **只在四种场景读取**：首次接入、迁移旧配置、调整产物结构，以及配置分层与环境变量排障。日常生成、`--check` 与验收不加载，避免把低频能力写成常驻流程。
 - **激活方式**：`pnpm exec swagger2api skill --print` 输出包内技能入口全文；`swagger2api skill` 输出入口路径，`skill --json`
-  输出 `{ entry, referencesDir, version }`。技能随 npm 包发布，升级依赖即升级技能；不安装、不写项目文件、不维护状态。
+  输出 `{ entry, referencesDir, version, references }`。技能随 npm 包发布，升级依赖即升级技能；不安装、不写项目文件、不维护状态。
 - **最短路径**：读技能 → 写最小 `swagger2api.json` → `--dry-run --json` 预览 → 生成 → `--check` 与项目类型检查。
 - **配置决策项**：`docs[].source` / `docs[].output` / `base.output.mode` / `base.client` / `base.language` / `base.output.typeCheck` / `base.types.responses` / `base.naming`；
   先定文档输入输出，其余按默认，逐项加完各跑一次预览。

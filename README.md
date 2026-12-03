@@ -35,7 +35,7 @@ pnpm dlx @fxri/swagger2api --check
 
 接口规模大时，先 `swagger2api grouping` 选择分组方式，再生成即可输出多文件 + 单一出口，详见[完整攻略 · 分组输出](./docs/guide.md#分组输出)。
 
-首次接入、迁移旧配置或调整产物结构时，可让 AI 读取包内技能：`pnpm exec swagger2api skill --print`；日常生成与 `--check` 不需要加载。
+首次接入、迁移旧配置、调整产物结构或配置分层与环境变量排障时，可让 AI 读取包内技能：`pnpm exec swagger2api skill --print`；日常生成与 `--check` 不需要加载。
 
 ```typescript
 import { Api } from "./src/api/index"
@@ -53,12 +53,12 @@ request.getUsers().then((res) => console.log(res))
 | --- | --- |
 | `swagger2api` | 按最近的配置生成接口产物 |
 | `swagger2api --dry-run --json` | 只输出分组、桶与分片报表，不写产物 |
-| `swagger2api --check --json` | 校验产物是否与配置一致（缺失 / 不一致 / 多余） |
+| `swagger2api --check --json` | 校验产物是否与配置一致（缺失、不一致或多余） |
 | `swagger2api init` | 交互生成配置，或 `--from-script` 从既有脚本迁移 |
 | `swagger2api grouping` | 查看分组分布并写入分组配置 |
 | `swagger2api config status` | 查看配置分层、环境变量覆盖与生效结果 |
-| `swagger2api surface --out/--compare` | 记录接口面基线或与基线比对 |
-| `swagger2api inspect --dir <目录>` | 只读审计产物布局（模块体量 / 分片余量 / 固定产物） |
+| `swagger2api surface --out` 或 `swagger2api surface --compare` | 记录接口面基线或与基线比对 |
+| `swagger2api inspect --dir <目录>` | 只读审计产物布局（模块体量、分片余量与固定产物） |
 | `swagger2api prune --dir <目录> --yes` | 清理废弃目录中的生成物（默认只列） |
 | `swagger2api skill --json` | 定位包内 AI 技能入口与参考索引 |
 | `swagger2api capabilities --json` | 输出命令、配置项、退出码与技能参考 |
