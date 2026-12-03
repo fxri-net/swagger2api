@@ -51,7 +51,7 @@
 
 ### surface
 
-- `--out` 写基线（默认放 `.swagger2api/surface.json`，不提交）；`--compare` 比对增删。
+- `--out` 写基线（建议放 `.swagger2api/surface.json`，默认不提交）；`--compare` 比对增删。
 - `--requests-only` 只锁接口集合，适合跨工具版本迁移。
 
 ### inspect

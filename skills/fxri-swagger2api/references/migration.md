@@ -2,7 +2,7 @@
 
 > 由 `../SKILL.md` 按需加载。迁移只在首次接入或结构调整时做一次。
 
-## 一键迁移（默认）
+## 一键迁移（推荐）
 
 ```bash
 swagger2api upgrade --dry-run   # 只输出计划
@@ -42,7 +42,7 @@ swagger2api surface --compare .swagger2api/surface.json
 - 从产物目录的 `.ts` / `.d.ts` / `.js` 提取 `@request`、`@name` 与导出类型，结果带 `formatVersion`，默认不提交
 - 比对一致以退出码 0 结束；有增删时逐条输出 `+` 或 `-`，并以非 0 退出码结束；`--requests-only` 只锁接口集合，忽略方法名与类型名
 - 多文档配置按文档 `id` 分组比对，目标新增或缺失同样报错；`--target <id[,id]>` 只处理指定文档
-- 基线默认放 `.swagger2api/` 并加入忽略清单；需要长期回归时由 CI 生成后临时比对
+- 基线建议放 `.swagger2api/` 并加入忽略清单；需要长期回归时由 CI 生成后临时比对
 
 ## 迁移后的验收
 

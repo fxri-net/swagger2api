@@ -15,8 +15,8 @@ swagger2api grouping --target base # 查看指定文档分组分布并写入配�
 swagger2api config status       # 查看配置分层与生效结果
 swagger2api surface --out .swagger2api/surface.json   # 写接口面基线
 swagger2api surface --compare .swagger2api/surface.json # 与基线比对接口与类型增删
-swagger2api inspect --dir ./api/base       # 只读审计产物布局（模块体量、固定产物与小文件）
-swagger2api prune --dir ./api/old          # 清理废弃目录中的生成物（默认只列，--yes 才删）
+swagger2api inspect --dir ./src/api/base   # 只读审计产物布局（模块体量、固定产物与小文件）
+swagger2api prune --dir ./src/api/old      # 清理废弃目录中的生成物（默认只列，--yes 才删）
 swagger2api --version           # 输出版本号（纯文本一行）
 swagger2api skill               # 输出包内技能入口绝对路径
 swagger2api skill --print       # 输出技能入口全文

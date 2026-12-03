@@ -29,7 +29,7 @@
 | `base.types.extractResponseRaw` | 布尔，默认 `true` | 不需要 `raw` 字段时设 `false` |
 | `base.naming.pathPrefixIndex` | 非负整数 | 路径首段是网关前缀、不该进命名时去掉 |
 | `base.naming.tagRewrite` | `[匹配, 替换]` | 标签带环境前缀或需要统一命名时 |
-| `base.grouping.split` | 默认（自适应分桶）、对象覆写阈值或 `false` | 默认保持默认值；需要固定模块文件数或调整桶大小时传对象覆写阈值，仅在确需关闭分桶分片时传 `false` |
+| `base.grouping.split` | 默认（自适应分桶）、对象覆写阈值或 `false` | 通常保持默认；需要固定模块文件数或调整桶大小时传对象覆写阈值，仅在确需关闭分桶分片时传 `false` |
 | 聚合成员保留名 | — | 分组属性与单文件命名空间命中 `HttpClient` 成员时自动追加序号；`grouping.names` 手工名命中则报错 |
 | 契约与类名冲突 | — | 契约名与模块类同名时类名避让（`api.<组>` 不变）；契约与底座同名时根出口显式导出底座 |
 | `base.output.prune` | 分组模式默认开启，或 `false` | 需要保留旧产物时填 `false`：只报告多余产物、不删除 |
@@ -42,8 +42,8 @@
 {
   "base": { "output": { "mode": "grouped" } },
   "docs": [
-    { "id": "base", "source": "https://example.com/base/v3/api-docs", "output": "./api/base" },
-    { "id": "lc", "source": "https://example.com/lc/v3/api-docs", "output": "./api/lc" }
+    { "id": "base", "source": "https://example.com/base/v3/api-docs", "output": "./src/api/base" },
+    { "id": "lc", "source": "https://example.com/lc/v3/api-docs", "output": "./src/api/lc" }
   ]
 }
 ```

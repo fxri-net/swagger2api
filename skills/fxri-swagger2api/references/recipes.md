@@ -7,7 +7,7 @@
 ```bash
 # 1. 生成最小配置（交互式；AI 环境下手写文件并显式指定）
 swagger2api init
-# 2. 预览分组规划（大文档可选）
+# 2. 预览分组规划（大文档推荐）
 swagger2api --dry-run --json
 # 3. 生成并校验
 swagger2api --config swagger2api.json
@@ -31,8 +31,8 @@ swagger2api --check --json
 {
   "base": { "output": { "mode": "grouped" } },
   "docs": [
-    { "id": "base", "source": "https://example.com/base/v3/api-docs", "output": "./api/base" },
-    { "id": "lc", "source": "https://example.com/lc/v3/api-docs", "output": "./api/lc" }
+    { "id": "base", "source": "https://example.com/base/v3/api-docs", "output": "./src/api/base" },
+    { "id": "lc", "source": "https://example.com/lc/v3/api-docs", "output": "./src/api/lc" }
   ]
 }
 ```
@@ -73,8 +73,8 @@ swagger2api inspect --dir ./src/api --json --strict      # 布局异常直接失
 ## 混放目录清理
 
 ```bash
-swagger2api prune --dir ./api/old --json       # 预览：只列带横幅的生成物
-swagger2api prune --dir ./api/old --yes        # 用户确认后删除；手写文件保留
+swagger2api prune --dir ./src/api/old --json   # 预览：只列带横幅的生成物
+swagger2api prune --dir ./src/api/old --yes    # 用户确认后删除；手写文件保留
 ```
 
 - 配置删掉某个文档、目录搬家或模式切换后使用；不要用 `output.clean` 清理含手写文件的目录。
