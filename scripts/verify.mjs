@@ -7,6 +7,12 @@ import { fileURLToPath, pathToFileURL } from "node:url"
 // 单一门禁真源：本仓库全部验收步骤由本脚本定义并按序执行，本地与三处 CI（GitHub check / windows、GitLab test）共用同一份清单。
 // 目的：消除「各写一份步骤清单、彼此漂移」的结构性问题，使「本地自检通过、CI 才暴露」在清单层面不可能发生。
 // 本文件不入 npm 包（files 白名单不含 scripts）
+// 参数语义（可组合）：
+//   --skip-docs      跳过全部文档站步骤（文档站构建与文档站全量校验），供 CI 拆出独立的 docs:build 作业
+//   --full           全量层：忽略本地改动面与安装缓存裁剪，等价于 CI 口径
+//   --runtime-only   运行期产物层：跳过构建 / 文档 / 技能等 node20 专属步骤，只验运行时可达与产物一致（node18 回归作业专用）
+//   --skip-links     跳过文档链接可达性检查
+//   --skip-changeset 跳过变更集一致性检查
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const isWindows = process.platform === "win32"
 
@@ -203,53 +209,13 @@ function checkDocLinks() {
 }
 
 /**
- * 文档站主题一致性：全局 toolkit 可用时执行 docs theme check，未安装时打印跳过（远程 CI 不依赖该工具）。
+ * 文档站全量校验：全局 toolkit 可用时执行 docs check（主题 / 导航 / 产物 / 标题一步收口），未安装时打印跳过（远程 CI 不依赖该工具）。
  * @return {number} 退出码
  */
-function checkDocsTheme() {
-  const probe = spawnCli("toolkit", ["docs", "theme", "--help"], { encoding: "utf8" })
-  if (probe.status !== 0) {
-    console.log("跳过文档站主题检查（未检测到 toolkit docs theme）")
-    return 0
-  }
-  const result = spawnCli("toolkit", ["docs", "theme", "check"], { stdio: "inherit" })
-  return result.status ?? 1
-}
-
-/**
- * 文档站导航规范：全局 toolkit 可用时执行 docs nav check，未安装时打印跳过（远程 CI 不依赖该工具）。
- * @return {number} 退出码
- */
-function checkDocsNav() {
-  const probe = spawnCli("toolkit", ["docs", "nav", "--help"], { encoding: "utf8" })
-  if (probe.status !== 0) {
-    console.log("跳过文档站导航检查（未检测到 toolkit docs nav）")
-    return 0
-  }
-  return spawnCli("toolkit", ["docs", "nav", "check"], { stdio: "inherit" }).status ?? 1
-}
-
-/**
- * 文档站标题与索引：全局 toolkit 可用时执行 docs titles check，未安装时打印跳过（远程 CI 不依赖该工具）。
- * @return {number} 退出码
- */
-function checkDocsTitles() {
-  const probe = spawnCli("toolkit", ["docs", "titles", "--help"], { encoding: "utf8" })
-  if (probe.status !== 0) {
-    console.log("跳过文档站标题检查（未检测到 toolkit docs titles）")
-    return 0
-  }
-  return spawnCli("toolkit", ["docs", "titles", "check"], { stdio: "inherit" }).status ?? 1
-}
-
-/**
- * 文档站全量校验：全局 toolkit 可用时执行 docs check（主题 / 导航 / 产物 / 标题），未安装时打印跳过（远程 CI 不依赖该工具）。
- * @return {number} 退出码
- */
-function checkDocsDist() {
+function checkDocsFull() {
   const probe = spawnCli("toolkit", ["docs", "check", "--help"], { encoding: "utf8" })
   if (probe.status !== 0) {
-    console.log("跳过文档站产物检查（未检测到 toolkit docs check）")
+    console.log("跳过文档站全量校验（未检测到 toolkit docs check）")
     return 0
   }
   return spawnCli("toolkit", ["docs", "check"], { stdio: "inherit" }).status ?? 1
@@ -2734,8 +2700,8 @@ const steps = [
   { label: "静态检查（冷缓存）", command: "pnpm", args: ["lint"], skip: runtimeOnly ? "运行时回归模式" : "" },
   { label: "构建", command: "pnpm", args: ["build"], skip: runtimeOnly ? "运行时回归模式" : "" },
   { label: "文档站构建（死链检查）", command: "pnpm", args: ["docs:build"], skip: runtimeOnly ? "运行时回归模式" : skipDocs ? "--skip-docs" : docsNeeded ? "" : "未触及 docs/、README.md、依赖清单" },
-  // 产物断言依赖构建结果，运行时回归模式由 node20 job 的 dist 产物提供
-  { label: "文档站产物（404 排除站点地图与搜索索引）", run: checkDocsDist, skip: runtimeOnly ? "运行时回归模式" : skipDocs ? "--skip-docs" : docsNeeded ? "" : "未触及 docs/、README.md、依赖清单" },
+  // 文档站全量校验（主题 / 导航 / 产物 / 标题）一步收口，依赖上方构建结果；运行时回归模式由 node20 job 的 dist 产物提供
+  { label: "文档站全量校验（toolkit docs check）", run: checkDocsFull, skip: runtimeOnly ? "运行时回归模式" : skipDocs ? "--skip-docs" : docsNeeded ? "" : "未触及 docs/、README.md、依赖清单" },
   { label: "包导出冒烟（dist/index.js）", run: smokeExports },
   { label: "技能打包与定位（skills/** / skill 命令）", run: checkSkillPackage, skip: runtimeOnly ? "运行时回归模式" : "" },
   { label: "技能规范校验（toolkit skill lint）", run: checkSkillsLint, skip: runtimeOnly ? "运行时回归模式" : "" },
@@ -2765,9 +2731,6 @@ const steps = [
   { label: "能力清单漂移（注册表 / 帮助 / 技能地图 / docs / README）", run: checkCapabilityDrift },
   { label: "安全夹具（注入可解析 / 私网引用被拒）", run: checkSecurityFixtures },
   { label: "更新日志同步核验", run: checkChangelogSync, skip: runtimeOnly ? "运行时回归模式" : "" },
-  { label: "文档站主题一致性", run: checkDocsTheme, skip: runtimeOnly ? "运行时回归模式" : "" },
-  { label: "文档站导航规范（分类 / 命名 / 顶栏）", run: checkDocsNav, skip: runtimeOnly ? "运行时回归模式" : "" },
-  { label: "文档站标题与索引一致", run: checkDocsTitles, skip: runtimeOnly ? "运行时回归模式" : "" },
   { label: "文档链接可达性", run: checkDocLinks, skip: runtimeOnly ? "运行时回归模式" : "" },
   { label: "变更集一致性", run: checkChangeset, skip: runtimeOnly ? "运行时回归模式" : "" },
 ]

@@ -28,7 +28,8 @@ test:
     - toolchain:spec
     - toolchain:ensure
   script:
-    - pnpm verify
+    # 文档站构建由 pages 作业单独承担，校验作业用 --skip-docs 消除重复构建
+    - pnpm verify --skip-docs
   # 构建产物供 node18 运行时作业复用
   artifacts:
     paths:
