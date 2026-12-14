@@ -12,9 +12,9 @@
 固定产物：
 
 - `index.ts`：聚合入口，按命名空间挂载模块实例，共享同一个请求实例。
-- `client.ts`：客户端底座。
-- `types/index.ts`：契约出口；契约按业务文件拆到 `types/<业务文件>.ts`，共享或未归类进 `types/shared.ts`。
-- 业务模块文件：命名空间只决定调用面，文件按体量装箱（把接口按体量装进模块文件）——总量 ≤ `minRoutes` 时只出一个模块文件；否则按命名空间码点序装箱，小于 `minBucketRoutes` 的桶（归入同一个模块文件的组集合）并入相邻桶，单个命名空间超过 `maxRoutes` 才按子分类分片，尾片（分片后剩余的最小一片）小于 `minBucketRoutes` 且回填后不超过 `maxRoutes` 时并入前一片，由门面类（统一挂载分片实例与类型的入口类）合并实例与类型。阈值默认值与覆写方式见源码仓库的 `docs/config.md`（安装后不可解析），包内可用 `swagger2api capabilities --json` 的 `configKeys` 查看 `base.grouping.split` 的默认与取值；业务仓可用 `grouping.split` 覆写。
+- 客户端底座文件：客户端底座。
+- `types/index.ts`：契约出口；契约按业务文件拆到 `types/<业务文件>.ts`，共享或未归类进共享契约文件（`types/<共享契约文件>.ts`）。
+- 业务模块文件：命名空间只决定调用面，文件按体量装箱（把接口按体量装进模块文件）——总量 ≤ `minRoutes` 时只出一个模块文件；否则按命名空间码点序装箱，小于 `minBucketRoutes` 的桶（归入同一个模块文件的组集合）并入相邻桶，单个命名空间超过 `maxRoutes` 才按子分类分片，尾片（分片后剩余的最小一片）小于 `minBucketRoutes` 且回填后不超过 `maxRoutes` 时并入前一片，由门面类（统一挂载分片实例与类型的入口类）合并实例与类型。阈值默认值与覆写方式可用 `swagger2api capabilities --json` 的 `configKeys` 查看 `base.grouping.split` 的默认与取值；业务仓可用 `grouping.split` 覆写。
 
 调用形态仍为 `api.<命名空间>.<方法>`；替换 `api.instance` 或调用 `setSecurityData` 会对所有组生效。
 
@@ -40,7 +40,7 @@
 - 对象图契约：可枚举自有属性只允许方法或叶子数据；axios 客户端下 `HttpClient` 的 `instance`、`securityData`、`securityWorker`、`secure`、`format` 与模块、门面的 `http` 一律不可枚举；属性图无环，方法可解构，`JSON.stringify(api)` 可用。不要对 `api` 做深合并、深克隆或 `structuredClone`，也不要用 `JSON.stringify(module)` 判断模块状态。
 - 配置合并（`deepMergeConfig` 与迁移的 `mergeDeep`）用祖先栈检测循环引用，遇到环给可读错误而不是栈溢出。
 - 配置删掉某个文档或目录搬家后，用 `swagger2api prune --dir <目录>` 清理废弃目录：默认只列、`--yes` 才删，只删识别为生成物的文件。
-- 旧版 `data-contracts.ts` / `http-client.ts` 不再生成，重新生成成功后会清理残留。
+- 旧版契约产物 / 客户端产物不再生成，重新生成成功后会清理残留。
 - 手写文件不含横幅，不会被清理；同名冲突会终止生成并提示。
 
 ## 验收
