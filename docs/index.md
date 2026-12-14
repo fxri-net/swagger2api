@@ -105,6 +105,7 @@ npx @fxri/swagger2api grouping
 | [能力总览](./capabilities) | 查能力清单、输出与退出码 |
 | [一键迁移](./upgrade) | 旧配置与脚本参数收敛 |
 | [常见问题](./faq) | 遇到问题先来这里找 |
+| [更新日志](./changelog) | 查版本变化与升级说明 |
 
 ## 环境要求
 
