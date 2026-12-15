@@ -1,9 +1,9 @@
 ---
 name: fxri-swagger2api
-description: swagger2api 接入与产物治理：把 Swagger 文档转成可提交的 TS 与 JS 接口产物，并负责校验、审计与清理同源产物（由同一份配置生成的产物）。只在首次接入、迁移旧配置、调整产物结构，以及配置分层与环境变量排障时加载；日常生成与 `--check` 直接执行命令即可，不需要加载。进入后按首屏分诊取用，读完入口拿到命令与下一步即可退出，不要求通读 references。不适用于一般 TypeScript 写法、axios 用法与接口文档写作等不涉及本工具的周边主题。
+description: swagger2api 接入与产物治理：把 Swagger 文档转成可提交的 TS 与 JS 接口产物，并负责校验、审计与清理同源产物（由同一份配置生成的产物）。只在首次接入、迁移旧配置、调整产物结构，以及配置分层与环境变量排障时加载；日常生成与 `--check` 直接执行命令即可，不需要加载。进入后按首屏分诊取用，读完入口拿到命令与下一步即可退出，不要求通读 references。不适用于：一般 TypeScript 写法、axios 用法与接口文档写作等不涉及本工具的周边主题。
 license: MIT
 metadata:
-  version: "1.3.11"
+  version: "1.3.12"
   tier: optional
   author: fxri
   source: https://github.com/fxri-net/swagger2api
@@ -11,7 +11,7 @@ metadata:
 
 # swagger2api
 
-> 本技能版本 1.3.11（随 @fxri/swagger2api 分发）。被问版本时即报此值（不读磁盘、不跑 CLI）；与已安装依赖的技能版本不一致时，先跑 `toolkit skill status --session`，重读落后技能即可继续；用户仍选择开新会话时再开。
+> 本技能版本 1.3.12（随 @fxri/swagger2api 分发）。被问版本时即报此值（不读磁盘、不跑 CLI）；与已安装依赖的技能版本不一致时，先跑 `toolkit skill status --session`，重读落后技能即可继续；用户仍选择开新会话时再开。
 
 一句话：把 Swagger 文档转成可提交的 TS 与 JS 接口产物，并负责校验、审计与清理同源产物（由同一份配置生成的产物）。日常生成与 `--check` 直接执行命令，不需要加载本技能。
 
