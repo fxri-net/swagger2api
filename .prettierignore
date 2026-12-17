@@ -1,2 +1,3 @@
 # @fxri/toolkit 任务区不参与格式化（表格保持紧凑形态，避免列对齐填充）
-.tasks/
+.toolkit/task/
+.toolkit/charter/
