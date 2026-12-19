@@ -5,7 +5,7 @@ search: false
 
 # 更新日志
 
-> 完整变更历史以根 `CHANGELOG.md` 为准，本页由 `toolkit release mirror` 自动同步，请勿手改。
+> 完整变更历史以根 `CHANGELOG.md` 为准，本页由 toolkit 同步，勿手改（更新请运行 `toolkit release mirror`）。
 
 ## 1.4.7
 
