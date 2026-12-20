@@ -20,18 +20,6 @@ request.getUsers()</code></pre>
 </template>
 
 <style scoped>
-.fx-hero-card {
-  width: 100%;
-  padding: 16px;
-  border: 1px solid var(--fx-border, var(--vp-c-divider));
-  border-radius: 16px;
-  background: var(--fx-bg, var(--vp-c-bg));
-  box-shadow: 0 10px 30px var(--fx-shadow, rgba(29, 33, 41, 0.08));
-  color: var(--fx-text-1, var(--vp-c-text-1));
-  font-size: 13px;
-  line-height: 1.5;
-}
-
 .fx-split-block {
   padding: 10px 12px;
   border: 1px solid var(--fx-border, var(--vp-c-divider));

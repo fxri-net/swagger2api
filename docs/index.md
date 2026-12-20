@@ -3,7 +3,7 @@ layout: home
 # 首页无正文 h1，显式给 title 避免浏览器标签出现「Swagger 转 API - Swagger 转 API」重复
 title: Swagger 文档一键转 TS/JS API
 
-heroAside:
+heroCard:
   component: FxHeroCard
 
 hero:
