@@ -19,6 +19,23 @@
         }
       }
     },
+    "/app/file/download/{fileId}": {
+      "get": {
+        "tags": ["app"],
+        "summary": "文件下载",
+        "parameters": [{ "name": "fileId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "200": {
+            "description": "ok",
+            "content": {
+              "application/octet-stream": {
+                "schema": { "type": "string", "format": "binary" }
+              }
+            }
+          }
+        }
+      }
+    },
     "/home/detail": {
       "post": {
         "tags": ["home"],

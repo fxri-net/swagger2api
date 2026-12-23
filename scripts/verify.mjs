@@ -2594,7 +2594,13 @@ async function checkSurfaceCommand() {
     }
     const payload = JSON.parse(readFileSync(baseline, "utf8"))
     if (payload.formatVersion !== 1) issues.push("基线缺少格式版本")
-    if (!Array.isArray(payload.requests) || payload.requests.length !== 3) issues.push("基线接口数量不符")
+    // 期望接口数由夹具动态统计，避免增删夹具端点时硬编码漂移
+    const httpMethods = new Set(["get", "put", "post", "delete", "options", "head", "patch", "trace"])
+    const expectedRequests = Object.values(JSON.parse(readFileSync(spec, "utf8")).paths || {}).reduce(
+      (count, operations) => count + Object.keys(operations || {}).filter((key) => httpMethods.has(key.toLowerCase())).length,
+      0
+    )
+    if (!Array.isArray(payload.requests) || payload.requests.length !== expectedRequests) issues.push("基线接口数量不符")
     if (!Array.isArray(payload.types) || payload.types.length === 0) issues.push("基线未提取导出类型")
 
     // 一致时通过，缺失基线时报错

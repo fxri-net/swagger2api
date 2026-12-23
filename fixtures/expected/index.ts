@@ -190,6 +190,23 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         query: query,
         format: "json",
         ...params
+      }),
+
+    /**
+     * No description
+     *
+     * @tags app
+     * @name FileDownloadFileIdGet
+     * @summary 文件下载
+     * @request GET:/app/file/download/{fileId}
+     * @response `200` `File` ok
+     */
+    fileDownloadFileIdGet: (fileId: string, params: RequestParams = {}) =>
+      this.request<File, any>({
+        path: `/app/file/download/${fileId}`,
+        method: "GET",
+        format: "blob",
+        ...params
       })
   }
   home = {

@@ -65,13 +65,17 @@ const requestContentKind = {
 const responseContentKind = {
     "JSON": '"json"',
     "IMAGE": '"blob"',
+    "OTHER": '"blob"',
     "FORM_DATA": isFetchTemplate ? '"formData"' : '"document"'
 }
 
 const bodyTmpl = _.get(payload, "name") || null;
 const queryTmpl = (query != null && queryName) || null;
 const bodyContentKindTmpl = requestContentKind[requestBodyInfo.contentKind] || null;
-const responseFormatTmpl = responseContentKind[responseBodyInfo.success && responseBodyInfo.success.schema && responseBodyInfo.success.schema.contentKind] || null;
+// 无 content 的响应不输出 format，避免 OTHER 映射误命中空响应
+const successSchema = responseBodyInfo.success && responseBodyInfo.success.schema;
+const hasResponseContent = successSchema && successSchema.contentTypes && successSchema.contentTypes.length > 0;
+const responseFormatTmpl = hasResponseContent ? responseContentKind[successSchema.contentKind] || null : null;
 const securityTmpl = security ? 'true' : null;
 
 // 响应类型：分组模式的声明由 tsc 生成，用内联导入避免模块声明丢失类型导入
