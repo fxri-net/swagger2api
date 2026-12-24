@@ -7,6 +7,16 @@ search: false
 
 > 完整变更历史以根 `CHANGELOG.md` 为准，本页由 toolkit 同步，勿手改（更新请运行 `toolkit release mirror`）。
 
+## 1.4.10
+
+> 2026-12-24 发布
+
+本次发布：补齐二进制响应下载的 blob 格式映射。
+
+### ✨ 本次亮点
+
+- 二进制下载：`OTHER` 类响应补齐 `format: "blob"`，避免 axios 按默认 JSON 解析破坏文件内容
+
 ## 1.4.9
 
 > 2026-12-20 发布
