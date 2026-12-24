@@ -1,5 +1,5 @@
 {
-  "baseBranch": "master",
+  "baseBranch": "main",
   "access": "public",
   "commit": false,
   "updateInternalDependencies": "patch"
